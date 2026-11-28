@@ -1,0 +1,110 @@
+{
+  "configVersion": 1,
+  "timestamp": 1795838891154,
+  "index": "/DragonBall/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/DragonBall/favicon.ico",
+        "/DragonBall/index.html",
+        "/DragonBall/main-Q5ERSNNW.js",
+        "/DragonBall/manifest.webmanifest",
+        "/DragonBall/styles-PZK3EDHX.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/DragonBall/fondo.webp",
+        "/DragonBall/icons/esfera-192.png",
+        "/DragonBall/logo-goku.png",
+        "/DragonBall/media/bangers-latin-400-normal-MJHWUKHW.woff2",
+        "/DragonBall/media/bangers-latin-400-normal-TTRA5M7Z.woff",
+        "/DragonBall/media/bangers-latin-ext-400-normal-732IGZ45.woff",
+        "/DragonBall/media/bangers-latin-ext-400-normal-WNNU6INJ.woff2",
+        "/DragonBall/media/bangers-vietnamese-400-normal-EAYB26RP.woff2",
+        "/DragonBall/media/bangers-vietnamese-400-normal-ZN4W2CZQ.woff",
+        "/DragonBall/media/fondo-YSRVP364.webp"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api-dragonball",
+      "patterns": [
+        "https:\\/\\/dragonball-api\\.com\\/api\\/.*"
+      ],
+      "strategy": "freshness",
+      "maxSize": 100,
+      "maxAge": 86400000,
+      "timeoutMs": 5000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    },
+    {
+      "name": "imagenes-dragonball",
+      "patterns": [
+        "https:\\/\\/dragonball-api\\.com\\/(?:.+\\/)?[^/]*\\.(png|jpg|jpeg|webp)",
+        "https:\\/\\/[^/]*\\.dragonball-api\\.com\\/.*"
+      ],
+      "strategy": "performance",
+      "maxSize": 200,
+      "maxAge": 604800000,
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "version": 1
+    }
+  ],
+  "hashTable": {
+    "/DragonBall/favicon.ico": "be7fa78227c464e3a527f9acca2731230d7bce9e",
+    "/DragonBall/fondo.webp": "847072fd96e1f6e13a069a8d5b4472b605d3e997",
+    "/DragonBall/icons/esfera-192.png": "9cb4eb81ee9e4fcef8f82313d2bdf94aa6eb9882",
+    "/DragonBall/index.html": "8192c2926ea1087c807dcda33ad8cd96bc886713",
+    "/DragonBall/logo-goku.png": "68960cef7086c7f5f22b4e0144ff8751f3e116d3",
+    "/DragonBall/main-Q5ERSNNW.js": "dea536e9f51eff210312aa28cf9723b059bb9804",
+    "/DragonBall/manifest.webmanifest": "3422ff7bc779c589929eee4965140647e11b9759",
+    "/DragonBall/media/bangers-latin-400-normal-MJHWUKHW.woff2": "2bc90bd84c56a1ce2f0fd2ca1f16e1fd86b92d40",
+    "/DragonBall/media/bangers-latin-400-normal-TTRA5M7Z.woff": "669385301b5aba24f72cf6993b52f3d86a878e52",
+    "/DragonBall/media/bangers-latin-ext-400-normal-732IGZ45.woff": "2d774fbbb6ddf1fbbd4ac23c2fa86da9458b4062",
+    "/DragonBall/media/bangers-latin-ext-400-normal-WNNU6INJ.woff2": "690a0565fe5311fea6e4c6460955a8031febae99",
+    "/DragonBall/media/bangers-vietnamese-400-normal-EAYB26RP.woff2": "8868c8aa471250ec3c6dcb6227a4f81eedbdad1d",
+    "/DragonBall/media/bangers-vietnamese-400-normal-ZN4W2CZQ.woff": "af66aaebb632e85bc0e33f7b5f78d7cbe5bca848",
+    "/DragonBall/media/fondo-YSRVP364.webp": "847072fd96e1f6e13a069a8d5b4472b605d3e997",
+    "/DragonBall/styles-PZK3EDHX.css": "9c7d197071f0481f7842ae6c0521e1416a0ea114"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
