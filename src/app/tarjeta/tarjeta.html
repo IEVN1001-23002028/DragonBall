@@ -1,0 +1,23 @@
+<button class="carta" (click)="leDieronClic.emit()">
+  <div class="marco">
+    <div class="cabecera">
+      <span class="nombre">{{ elMono().name }}</span>
+    </div>
+
+    <div class="arte">
+      <img [src]="elMono().image" [alt]="elMono().name" loading="lazy" />
+    </div>
+
+    <div class="tipo">{{ elMono().race }} · {{ elMono().gender }}</div>
+
+    <div class="cuadro-texto">
+      <p><b>Ki:</b> {{ elMono().ki }}</p>
+      <p><b>Afiliación:</b> {{ elMono().affiliation }}</p>
+    </div>
+
+    <div class="pie">
+      <span>Dragon Ball</span>
+      <span>#{{ elMono().id }}</span>
+    </div>
+  </div>
+</button>

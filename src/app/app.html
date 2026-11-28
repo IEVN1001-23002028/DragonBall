@@ -1,0 +1,82 @@
+<header class="arriba">
+  <a class="logo" href="#" title="Ir al inicio" (click)="$event.preventDefault(); irAlInicio()">
+    <img src="logo-goku.png" alt="Logo de Goku" />
+  </a>
+  <input
+    class="buscador"
+    type="search"
+    placeholder="Buscar personaje..."
+    [value]="loQueEscribioElUsuario()"
+    (input)="alEscribir($event)"
+  />
+</header>
+
+<main>
+  @if (estamosCargando()) {
+    <p class="mensaje">Cargando personajes... ⏳</p>
+  } @else if (ups_Fallo()) {
+    <p class="mensaje error">Ups, algo falló 😵 Revisa tu internet.</p>
+    <p class="mensaje"><button (click)="traerLosMonos()">Reintentar</button></p>
+  } @else if (losQueSeVen().length === 0) {
+    <p class="mensaje">No encontramos a nadie con ese nombre 🤷</p>
+  } @else {
+    <p class="contador">Mostrando {{ losQueSeVen().length }} personajes</p>
+    <section class="cuadricula">
+      @for (mono of losQueSeVen(); track mono.id) {
+        <app-tarjeta [elMono]="mono" (leDieronClic)="abrirDetalle(mono)" />
+      }
+    </section>
+  }
+</main>
+
+@if (elElegido(); as mono) {
+  <div class="fondo-oscuro" (click)="cerrarDetalle()">
+    <div class="carta-grande" (click)="$event.stopPropagation()">
+      <button class="cerrar" (click)="cerrarDetalle()">✕</button>
+
+      <div class="marco-grande">
+        <div class="cabecera-grande">
+          <span class="nombre-grande">{{ mono.name }}</span>
+          <span class="ki-grande">KI {{ mono.ki }}</span>
+        </div>
+
+        <div class="arte-grande">
+          <img [src]="mono.image" [alt]="mono.name" />
+        </div>
+
+        <div class="tipo-grande">{{ mono.race }} · {{ mono.gender }} · {{ mono.affiliation }}</div>
+
+        <div class="texto-grande">
+          <p class="descripcion">{{ mono.description }}</p>
+        </div>
+
+        <div class="estadisticas">
+          <div><small>Ki máximo</small><b>{{ mono.maxKi }}</b></div>
+          <div>
+            <small>Planeta</small>
+            <b>{{ mono.originPlanet ? mono.originPlanet.name : (cargandoElDetalle() ? '...' : 'Desconocido') }}</b>
+          </div>
+        </div>
+
+        <div class="pie-grande">
+          <span>Dragon Ball</span>
+          <span>#{{ mono.id }}</span>
+        </div>
+      </div>
+    </div>
+
+    @if (mono.transformations && mono.transformations.length > 0) {
+      <div class="panel-formas" (click)="$event.stopPropagation()">
+        <div class="titulo-formas">Transformaciones</div>
+        <div class="formas">
+          @for (forma of mono.transformations; track forma.id) {
+            <div class="forma">
+              <img [src]="forma.image" [alt]="forma.name" loading="lazy" />
+              <span>{{ forma.name }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

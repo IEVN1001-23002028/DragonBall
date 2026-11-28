@@ -1,0 +1,33 @@
+.carta { position: relative; display: block; width: 100%; aspect-ratio: 63 / 88; padding: 7px; border: none;
+  border-radius: 14px; cursor: pointer; text-align: left; font: inherit; color: #222; overflow: hidden;
+  background: linear-gradient(145deg, #ffe082, #ff9800 45%, #ffd54f 70%, #c77800);   /* borde dorado */
+  box-shadow: 0 6px 16px #0009; transition: transform .25s, box-shadow .25s; }
+.carta:hover, .carta:focus { transform: translateY(-6px) scale(1.03); box-shadow: 0 12px 26px #000c; outline: none; }
+
+
+.marco { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 6px; box-sizing: border-box;
+  border-radius: 9px; background: #fff8e1; }
+
+.cabecera { padding: 3px 8px; border-radius: 6px; background: linear-gradient(90deg, #ffe082, #fff8e1); }
+.nombre { display: block; font-weight: 800; font-size: clamp(.8rem, 1.6vw, 1.05rem); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+
+.arte { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-end;
+  border: 3px solid #c77800; border-radius: 6px; background: radial-gradient(circle at 50% 30%, #4a6fd8, #1b2a63); }
+.arte img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
+.tipo { padding: 2px 8px; border-radius: 4px; background: #ff9800; color: #111; font-size: .7rem;
+  font-weight: 700; text-align: center; }
+
+.cuadro-texto { padding: 4px 8px; border-radius: 6px; background: #fff; border: 1px solid #e0c36a;
+  font-size: .72rem; line-height: 1.25; }
+.cuadro-texto p { margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.pie { display: flex; justify-content: space-between; font-size: .6rem; font-weight: 700; color: #7a5a00; }
+
+@media (max-width: 600px) {
+  .carta { padding: 5px; border-radius: 10px; }
+  .marco { padding: 4px; gap: 3px; }
+  .cuadro-texto { font-size: .6rem; padding: 3px 5px; }
+  .tipo { font-size: .6rem; }
+}
